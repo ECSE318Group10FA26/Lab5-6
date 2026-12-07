@@ -24,6 +24,7 @@
         pkgs = import nixpkgs { inherit system; };
 
         l5 = pkgs.callPackage ./nix/l5.nix { };
+        report = pkgs.callPackage ./nix/report.nix { };
 
         # l6 is still being written.
         # l6 = pkgs.callPackage ./nix/l6.nix { };
@@ -55,6 +56,7 @@
             nixfmt.enable = true;
             shellcheck.enable = true;
             shfmt.enable = true;
+            typstyle.enable = true;
           };
           settings = {
             formatter.shellcheck.excludes = [ ".envrc" ];
@@ -64,13 +66,18 @@
       {
         packages = {
           default = l5;
-          inherit l5;
+          inherit l5 report;
           # inherit l6;
         };
 
         checks = {
           formatting = treefmtconfig.config.build.check self;
-          inherit l5 circuits valgrind;
+          inherit
+            l5
+            circuits
+            valgrind
+            report
+            ;
           # inherit l6;
         };
 
@@ -89,6 +96,7 @@
             clang-tools
             nil
             nixd
+            typst
             treefmtconfig.config.build.wrapper
           ];
 

@@ -12,7 +12,7 @@ direnv allow        # or: nix develop
 ```
 
 The dev shell provides `gcc`, `make`, `bison`, `flex`, `gdb`, `valgrind`, `clang-tools`,
-`nil`, `nixd`, and the `treefmt` formatter wrapper.
+`typst`, `nil`, `nixd`, and the `treefmt` formatter wrapper.
 
 ## Building and running
 
@@ -33,9 +33,17 @@ make -C l6 C=S385 time
 
 Available circuits are `S27`, `S359`, and `S385`.
 
+## Lab report
+
+```sh
+nix build .#report  # builds result/<report-name>.pdf for each docs/*.typ
+```
+
+The Typst source is `docs/lab_report_group_10_lab05.typ`.
+
 ## Formatting and checks
 
 ```sh
-nix fmt             # treefmt: clang-format, nixfmt, mdformat, shellcheck, shfmt
+nix fmt             # treefmt: clang-format, nixfmt, mdformat, shellcheck, shfmt, typstyle
 nix flake check     # builds the packages and runs all checks
 ```
