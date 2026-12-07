@@ -1,0 +1,23 @@
+# Nix
+.direnv/
+result
+result-*
+out/
+
+# Makefile build/intermediate output
+l5/build/
+l5/out/
+l5/1BisonFlex
+l6/build/
+l6/out/
+*.o
+*.a
+*.lev
+*.log
+*.out
+compile_commands.json
+
+# Editor/OS noise
+.DS_Store
+*.swp
+*~

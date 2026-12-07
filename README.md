@@ -1,0 +1,41 @@
+# ECSE 318 — Lab 5 and Lab 6
+
+Gate-level levelization (Lab 5) and event-driven, three-valued logic simulation (Lab 6)
+for the ISCAS benchmark circuits in `circuits/`.
+
+## Development environment
+
+The repository is a Nix flake with a direnv integration.
+
+```sh
+direnv allow        # or: nix develop
+```
+
+The dev shell provides `gcc`, `make`, `bison`, `flex`, `gdb`, `valgrind`, `clang-tools`,
+`nil`, `nixd`, and the `treefmt` formatter wrapper.
+
+## Building and running
+
+```sh
+# Lab 5 — insert fanout buffers, levelize, and print level counts
+make -C l5 C=S27 run
+
+# Lab 5 — write the levelized intermediate netlist to l5/out/S27.lev
+make -C l5 C=S27 lev
+
+# Lab 6 — simulate using table lookup or input scanning
+make -C l6 C=S27 M=table
+make -C l6 C=S27 M=scan
+
+# Lab 6 — compare the runtime of both evaluators
+make -C l6 C=S385 time
+```
+
+Available circuits are `S27`, `S359`, and `S385`.
+
+## Formatting and checks
+
+```sh
+nix fmt             # treefmt: clang-format, nixfmt, mdformat, shellcheck, shfmt
+nix flake check     # builds the packages and runs all checks
+```
