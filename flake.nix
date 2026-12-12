@@ -24,14 +24,14 @@
         pkgs = import nixpkgs { inherit system; };
 
         l5 = pkgs.callPackage ./nix/l5.nix { };
+        l6 = pkgs.callPackage ./nix/l6.nix { };
+        lab56 = pkgs.callPackage ./nix/run-lab.nix {
+          inherit l5 l6;
+        };
         report = pkgs.callPackage ./nix/report.nix { };
 
-        # l6 is still being written.
-        # l6 = pkgs.callPackage ./nix/l6.nix { };
-
         circuits = pkgs.callPackage ./nix/circuit-tests.nix {
-          inherit l5;
-          # inherit l6;
+          inherit l5 l6;
         };
 
         valgrind = pkgs.callPackage ./nix/l5-valgrind.nix {
@@ -66,19 +66,35 @@
       {
         packages = {
           default = l5;
-          inherit l5 report;
-          # inherit l6;
+          inherit
+            l5
+            l6
+            lab56
+            report
+            ;
         };
+
+        apps =
+          let
+            lab56App = {
+              type = "app";
+              program = "${lab56}/bin/lab56";
+            };
+          in
+          {
+            lab56 = lab56App;
+            default = lab56App;
+          };
 
         checks = {
           formatting = treefmtconfig.config.build.check self;
           inherit
             l5
+            l6
             circuits
             valgrind
             report
             ;
-          # inherit l6;
         };
 
         formatter = treefmtconfig.config.build.wrapper;

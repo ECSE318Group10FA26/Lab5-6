@@ -33,6 +33,19 @@ make -C l6 C=S385 time
 
 Available circuits are `S27`, `S359`, and `S385`.
 
+To run Lab 5 and then Lab 6 in one step:
+
+```sh
+nix run .#lab56 -- S27
+nix run .#lab56 -- S27 --mode scan
+nix run .#lab56 -- S27 -m both
+nix run .#lab56 -- circuits/S27.v circuits/S27.vec -m table
+```
+
+The script writes the intermediate netlist to a temporary directory and runs one Lab 6
+evaluator, defaulting to `table`. In `both` mode it prints one simulation output, runs
+both evaluators, and reports both CPU times at the end.
+
 ## Lab report
 
 ```sh

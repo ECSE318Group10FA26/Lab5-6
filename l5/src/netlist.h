@@ -5,22 +5,22 @@
 #include "circuit.h"
 
 typedef struct NetNode {
-  const char *name;
-  GateType type;
-  Gate *gate; /* NULL for primary-input pseudo-gates */
-  Vector fanin;
-  Vector fanout;
-  int level;
-  int is_output;
-  size_t indegree;
+    const char *name;
+    GateType type;
+    Gate *gate; /* NULL for primary-input pseudo-gates */
+    Vector fanin;
+    Vector fanout;
+    int level;
+    int is_output;
+    size_t indegree;
 } NetNode;
 
 typedef struct Netlist {
-  NetNode *nodes;
-  size_t count;
-  size_t input_count;
-  size_t output_count;
-  size_t dff_count;
+    NetNode *nodes;
+    size_t count;
+    size_t input_count;
+    size_t output_count;
+    size_t dff_count;
 } Netlist;
 
 int netlist_build(Circuit *circuit, Netlist *netlist);

@@ -3,10 +3,10 @@
 #include <stddef.h>
 
 typedef struct Vector {
-  void *items;
-  size_t count;
-  size_t capacity;
-  size_t item_size;
+    void *items;
+    size_t count;
+    size_t capacity;
+    size_t item_size;
 } Vector;
 
 void vector_init(Vector *vector, size_t item_size);
